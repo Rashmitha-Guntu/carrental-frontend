@@ -10,29 +10,45 @@ export default function Signup() {
   const handleSignup = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post("http://localhost:8081/auth/signup", form);
+      const res = await axios.post("http://localhost:8080/auth/signup", form);
       alert(res.data);
-      navigate("/");
-    } catch {
+      navigate("/login");
+    } catch (err) {
       alert("Registration failed. Username or email may already exist.");
     }
   };
 
   return (
-    <div className="auth-container car-theme">
-      <div className="auth-box">
-        <h2>Create Your Account</h2>
-        <form onSubmit={handleSignup}>
-          <input type="text" placeholder="Username" required
-                 onChange={(e) => setForm({ ...form, username: e.target.value })} />
-          <input type="email" placeholder="Email" required
-                 onChange={(e) => setForm({ ...form, email: e.target.value })} />
-          <input type="password" placeholder="Password" required
-                 onChange={(e) => setForm({ ...form, password: e.target.value })} />
-          <button type="submit">Sign Up</button>
-        </form>
-        <p>Already have an account? <Link to="/">Login</Link></p>
-      </div>
+    <div className="signup-container">
+      <h2>Sign Up</h2>
+      <form onSubmit={handleSignup}>
+        <input
+          type="text"
+          placeholder="Username"
+          value={form.username}
+          onChange={(e) => setForm({ ...form, username: e.target.value })}
+          required
+        />
+        <input
+          type="email"
+          placeholder="Email"
+          value={form.email}
+          onChange={(e) => setForm({ ...form, email: e.target.value })}
+          required
+        />
+        <input
+          type="password"
+          placeholder="Password"
+          value={form.password}
+          onChange={(e) => setForm({ ...form, password: e.target.value })}
+          required
+        />
+        <button type="submit">Sign Up</button>
+      </form>
+      <p>
+        Already have an account? <Link to="/login">Login here</Link>
+      </p>
     </div>
   );
 }
+
